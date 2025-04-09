@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Storage Assignment</title>
+    </head>
+    <body>
+        <h2>click on button to increment value in storages</h2>
+
+        <h3> local score :<p id="localscore">0</p></h3> <br></br>
+
+        <h3> Session score :<p id="sessionscore">0</p></h3> <br></br>
+
+        <button onclick="increasevalue()">Increment Score</button>
+    <Script>
+        let localscore=0;
+        let sessionscore=0;
+         localscore = localStorage.getItem("localscore")||0;
+         sessionscore =sessionStorage.getItem("sessionscore")||0;
+        
+        document .getElementById("localscore").textContent=localscore;
+        document.getElementById("sessionscore").textContent=sessionscore;
+
+        function increasevalue(){
+            
+            localscore++;
+            sessionscore++;
+
+            localStorage.setItem("localscore",localscore);
+            sessionStorage.setItem("sessionscore",sessionscore);
+
+            document.getElementById("localscore").textContent=localscore;
+            document.getElementById("sessionscore").textContent=sessionscore;
+        }
+    </Script>
+
+    </body>
+</html>
