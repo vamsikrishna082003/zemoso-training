@@ -10,7 +10,6 @@ type MainLayoutProps = {
   onSelect: (label: string) => void;
 };
 
-
 const LayoutContainer = styled(Box)({
   display: "flex",
   height: "100vh",

@@ -2,7 +2,7 @@ import "./App.css"
 import MainLayout from "./components/templates/MainLayout";
 import HomePage from "./pages/home";
 import CashAccelerationPage from "./pages/cashAcceleration";
-
+import {Data} from "../src/utils/data"
 import React,{useState} from "react";
 
 const App: React.FC = () => {
@@ -11,11 +11,12 @@ const App: React.FC = () => {
   return (
 
     <MainLayout selected={selectedPage} onSelect={setSelectedPage}>
-      {selectedPage === "Home" && <HomePage />}
-      {selectedPage === "Cash Acceleration" && <CashAccelerationPage />}
+      {selectedPage === Data.homebutton && <HomePage />}
+      {selectedPage === Data.cashbutton && <CashAccelerationPage />}
     </MainLayout>
 
   );
 };
 
 export default App;
+

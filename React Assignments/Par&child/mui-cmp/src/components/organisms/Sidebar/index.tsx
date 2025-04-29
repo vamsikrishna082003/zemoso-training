@@ -4,7 +4,6 @@ import { Box, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import Logo from "../../atoms/Heading";
 import SidebarMenu from "../../molecules/SidebarMenu";
-//import { FlashOnOutlined } from '@mui/icons-material';
 
 type SidebarProps = {
   selected: string;
@@ -32,7 +31,6 @@ const WatchHowToBox = styled(Box)({
   display: "flex",
   alignItems: "center",
   padding: "8px",
-  //borderRadius: "8px",
   cursor: "pointer",
   color: "#A5A5A6",
   marginBottom: "20px",
@@ -58,7 +56,6 @@ const Sidebar: React.FC<SidebarProps> = ({ onChange }) => {
     <SidebarContainer>
       <Logo />
       <SidebarMenu selected={selected} onSelect={handleSelect} />
-
       <BottomContainer>
         <WatchHowToBox>
           <FlashIcon src="/flash.svg" alt="Flash Icon"/>

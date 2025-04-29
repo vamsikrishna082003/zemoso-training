@@ -1,11 +1,9 @@
 
-
 import React from "react";
 import { Typography, Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
 
 const StyledLogoContainer = styled(Box)({
-  
   padding: 2,
   marginBottom: "12px",
   display: "flex",
@@ -13,17 +11,21 @@ const StyledLogoContainer = styled(Box)({
   gap: "8px", 
 });
 
+const StyledImage = styled("img")({
+  width:"32px",
+  height:"32px",
+});
+
+const StyledTitle = styled(Typography)({
+  fontWeight: "bold",
+  fontFamily:"Gilroy",
+  color: "white",
+})
+
 const Logo: React.FC = () => (
   <StyledLogoContainer>
-    <img
-      src="/Seeder-logo.png"
-      alt="Seeder Logo"
-      style={{ width: "32px", height: "32px" }}
-    />
-
-    <Typography variant="h5" sx={{ fontWeight: "bold",fontFamily:"Gilroy", color: "white" }}>
-      Seeder
-    </Typography>
+    <StyledImage src="/Seeder-logo.png" alt="Seeder Logo" />
+    <StyledTitle variant="h5">Seeder</StyledTitle>
   </StyledLogoContainer>
 );
 
