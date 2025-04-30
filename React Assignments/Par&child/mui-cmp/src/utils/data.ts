@@ -3,6 +3,8 @@ export const Data = {
     cashAcceleration : "Cash Acceleration Page",
     homebutton : "Home",
     cashbutton : "Cash Acceleration",
+    seeder : "Seeder",
+    watch : "Watch",
 } 
 
 

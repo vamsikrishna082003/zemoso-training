@@ -4,6 +4,7 @@ import { Box, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import Logo from "../../atoms/Heading";
 import SidebarMenu from "../../molecules/SidebarMenu";
+import {Data} from "../../../utils/data"
 
 type SidebarProps = {
   selected: string;
@@ -59,7 +60,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onChange }) => {
       <BottomContainer>
         <WatchHowToBox>
           <FlashIcon src="/flash.svg" alt="Flash Icon"/>
-          <Typography variant="body1" sx={{  fontFamily:"Gilroy"}}>Watch how to</Typography>
+          <Typography variant="body1" sx={{  fontFamily:"Gilroy"}}>{Data.watch}</Typography>
         </WatchHowToBox>
       </BottomContainer>
     </SidebarContainer>
