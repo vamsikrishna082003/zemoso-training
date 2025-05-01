@@ -6,7 +6,7 @@ import {Data} from "../src/utils/data"
 import React,{useState} from "react";
 
 const App: React.FC = () => {
-  const [selectedPage, setSelectedPage] = useState("Home");
+  const [selectedPage, setSelectedPage] = useState<string>(Data.homebutton);
 
   return (
 

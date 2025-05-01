@@ -46,7 +46,7 @@ const FlashIcon = styled("img")({
 });
 
 const Sidebar: React.FC<SidebarProps> = ({ onChange }) => {
-  const [selected, setSelected] = useState(Data.homebutton);
+  const [selected, setSelected] = useState<string>(Data.homebutton);
 
   const handleSelect = (label: string) => {
     setSelected(label);
