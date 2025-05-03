@@ -1,6 +1,21 @@
 
 import { createTheme } from '@mui/material/styles';
 
+declare module '@mui/material/styles' {
+  interface Palette {
+    custom: {
+      hover: string;
+      gray: string;
+    };
+  }
+
+  interface PaletteOptions {
+    custom?: {
+      hover?: string;
+      gray?: string;
+    };
+  }
+}
 const theme = createTheme({
   palette: {
     mode: 'dark',
@@ -17,6 +32,10 @@ const theme = createTheme({
     text: {
       primary: '#E8E7F0',
       secondary: '#bbb',
+    },
+    custom: {
+      hover: '#2c2c2f',
+      gray: '#A5A5A6', 
     },
   },
   typography: {

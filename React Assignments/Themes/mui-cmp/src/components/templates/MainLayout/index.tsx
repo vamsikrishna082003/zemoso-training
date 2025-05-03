@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Box } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled, Theme } from "@mui/material/styles";
 import Sidebar from "../../organisms/Sidebar";
 
 type MainLayoutProps = {
@@ -19,15 +19,15 @@ const LayoutContainer = styled(Box)({
   overflow: "hidden",
 });
 
-const ContentContainer = styled(Box)({
+const ContentContainer = styled(Box)(({theme}:{theme: Theme})=>({
   flexGrow: 1,
-  backgroundColor: "#19181C",
+  backgroundColor: theme.palette.background.default,
   display: "flex",
   justifyContent: "flex-start",
   alignItems: "flex-start",
   height: "100vh",
   width: "100%",
-});
+}));
 
 const MainLayout: React.FC<MainLayoutProps> = ({ children, selected, onSelect }) => (
   <LayoutContainer>

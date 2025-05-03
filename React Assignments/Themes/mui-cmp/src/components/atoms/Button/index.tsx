@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Button } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled,Theme} from "@mui/material/styles";
 
 type SidebarButtonProps = {
   label: string;
@@ -10,20 +10,20 @@ type SidebarButtonProps = {
   icon?: React.ReactNode; 
 };
 
-const StyledSidebarButton = styled(Button)<{ selected: boolean }>(({ theme, selected }) => ({
+const StyledSidebarButton = styled(Button)<{ selected: boolean }>(({ theme, selected }: { theme: Theme; selected: boolean }) => ({
   fontFamily: theme.typography.fontFamily,
   fontSize: theme.typography.fontSize,
   width: "100%",
   justifyContent: "flex-start",
-  paddingLeft: 16,
-  marginBottom: 8,
+  paddingLeft: theme.spacing(2),
+  marginBottom: theme.spacing(1),
   backgroundColor: selected ? theme.palette.primary.main : theme.palette.background.paper,
   color: selected ? theme.palette.secondary.main : theme.palette.text.secondary,
   textTransform:"none",
   border: "0px solid transparent",
 
   '&:hover': {
-    backgroundColor: selected ? theme.palette.primary.main : '#2c2c2f',
+    backgroundColor: selected ? theme.palette.primary.main : theme.palette.custom.hover,
   },
   '&:focus, &:active': {
     color: theme.palette.secondary.main,

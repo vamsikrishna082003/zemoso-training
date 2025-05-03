@@ -1,18 +1,18 @@
 
 import React from "react";
 import { Typography} from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled,Theme } from "@mui/material/styles";
 
 type TextElementsProps = {
   text: string;
 
 };
 
-const StyledTextElements = styled(Typography)(({ theme }) => ({
+const StyledTextElements = styled(Typography)(({ theme }:{theme:Theme}) => ({
   color: theme.palette.text.primary,
   fontFamily: theme.typography.fontFamily,
-  marginTop: 80,
-  marginLeft: 40,
+  marginTop: theme.spacing(10),
+  marginLeft: theme.spacing(5),
 }));
 
 const TextElements: React.FC<TextElementsProps> = ({ text }) => (

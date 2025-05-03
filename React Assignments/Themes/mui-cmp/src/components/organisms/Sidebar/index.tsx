@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
 import { Box, Typography } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled ,Theme} from "@mui/material/styles";
 import Logo from "../../atoms/Heading";
 import SidebarMenu from "../../molecules/SidebarMenu";
 import { Data } from "../../../utils/data";
@@ -11,40 +11,43 @@ type SidebarProps = {
   onChange: (selected: string) => void;
 };
 
-const SidebarContainer = styled(Box)(({ theme }) => ({
+const SidebarContainer = styled(Box)(({ theme }:{theme:Theme}) => ({
   width: 300,
   background: theme.palette.background.paper,
   color: theme.palette.text.primary,
-  padding: 16,
+  padding: theme.spacing(2),
   height: "100vh",
   display: "flex",
   flexDirection: "column",
 }));
 
-const BottomContainer = styled(Box)({
+const BottomContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
   marginTop: "auto",
-  padding: "16px",
-});
+  padding: theme.spacing(2),
+}));
 
-const WatchHowToBox = styled(Box)({
+const WatchHowToBox = styled(Box)(({ theme }:{theme:Theme}) =>({
   display: "flex",
   alignItems: "center",
-  padding: "8px",
+  padding: theme.spacing(1),
   cursor: "pointer",
-  color: "#A5A5A6",
-  marginBottom: "20px",
-});
+  color: theme.palette.custom.gray,
+  marginBottom: theme.spacing(2.5),
+}));
 
-const FlashIcon = styled("img")({
+const FlashIcon = styled("img")(({ theme }: { theme: Theme }) =>({
    width: "24px",
    height: "24px",
   objectFit: "contain",
-  marginRight: "8px",
+  marginRight: theme.spacing(1),
   
-});
+}));
+const StyledTypography = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  fontFamily: theme.typography.fontFamily,
+}));
 
 const Sidebar: React.FC<SidebarProps> = ({ onChange }) => {
-  const [selected, setSelected] = useState(Data.homebutton);
+  const [selected, setSelected] = useState<string>(Data.homebutton);
 
   const handleSelect = (label: string) => {
     setSelected(label);
@@ -59,7 +62,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onChange }) => {
       <BottomContainer>
         <WatchHowToBox>
           <FlashIcon src="/flash.svg" alt="Flash Icon"/>
-          <Typography variant="body1" sx={{  fontFamily:"Gilroy, Arial, sans-serif"}}>{Data.watch}</Typography>
+          <StyledTypography variant="body1">{Data.watch}</StyledTypography>
         </WatchHowToBox>
       </BottomContainer>
     </SidebarContainer>
