@@ -1,15 +1,15 @@
 import React from "react";
-import {Typography,TypographyProps} from "@mui/material";
+import {Typography as MuiTypography,TypographyProps} from "@mui/material";
 
 interface ITypography extends TypographyProps  {
     text:string,
 };
 
-const TextElements :React.FC<ITypography> = ({text}) => {
+const Typography :React.FC<ITypography> = ({text,...Props}) => {
     return (
-    <Typography variant="h6">
+    <MuiTypography {...Props}>
         {text}
-    </Typography>
+    </MuiTypography>
     );
 };
-export default TextElements;
+export default Typography;

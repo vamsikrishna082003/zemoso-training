@@ -1,17 +1,17 @@
-export const Data = {
+export const TYPO_DATA = {
     Headingdata:"Candidate Information",
     NameMeta:"name",
     StatusMeta:"status",
 }
 
-export const TableMeta=[
+export const TABLE_META=[
     'NAME',
     'STATUS',
     'PRE NOTICE DATE',
     'POST NOTICE DATE',
 ]
 
-export const CandidateData=[
+export const CANDIDATE_DATA=[
     {
         name:'John Smith',
         status:'SCHEDULED',

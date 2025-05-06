@@ -1,23 +1,22 @@
 
-import {TableRow} from "@mui/material";
-import CellField from "../../atoms/TableCell";
+import {TableRow,TableCell} from "@mui/material";
 import {styled} from "@mui/material/styles";
 import theme from "../../../theme/theme";
-import { Data } from "../../../utils/data";
+import { TYPO_DATA } from "../../../utils/constants";
 
 interface TableRowItemProps<T> {
     row:T;
 }
    
-const StyledCellField = styled (CellField) ({
+const StyledCellField = styled (TableCell) ({
     color:theme.palette.text.primary,
 });
 
-const NameCellField = styled(CellField)({
+const NameCellField = styled(TableCell)({
     color: theme.palette.custom.blue,
     
 });
-const StatusCellField = styled(CellField)({
+const StatusCellField = styled(TableCell)({
     backgroundColor: theme.palette.custom.statusbackgroundColor,      
     color: theme.palette.custom.blue,                
     borderRadius: "4px",           
@@ -33,17 +32,20 @@ const StatusCellField = styled(CellField)({
 
 const TableRowItem =<T extends Record<string,string>>({row}:TableRowItemProps<T>)=>{
     return (
-        <HoverableRow>
+    <HoverableRow>
       {Object.entries(row).map(([key, value], id) => {
-        if (key === Data.NameMeta) {
+        
+        if (key === TYPO_DATA.NameMeta) {
           return <NameCellField key={id}>{value}</NameCellField>;
-        } else if (key === Data.StatusMeta) {
+        } 
+        else if (key === TYPO_DATA.StatusMeta) {
           return (
             <StyledCellField key={id}>
               <StatusCellField>{value}</StatusCellField>
             </StyledCellField>
           );
-        } else {
+        } 
+        else {
           return <StyledCellField key={id}>{value}</StyledCellField>;
         }
       })}

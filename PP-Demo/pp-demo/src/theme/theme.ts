@@ -38,6 +38,11 @@ const theme=createTheme({
     },
   typography:{
     fontFamily:"Inter",
+    h6: {
+      fontSize: "18px",
+      fontWeight: 50,
+      lineHeight: "26px",
+    },
   },
   spacing:"8px",
 });

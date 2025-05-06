@@ -1,10 +1,10 @@
 import MainLayout from "../components/template";
-import DTable from "../components/organisms/DaTaTable";
+import CandidateData from "../components/organisms/DataTable";
 
 const CandidateInformation = () => {
     return (
         <MainLayout>
-            <DTable/>
+            <CandidateData/>
         </MainLayout>
     );
 };
