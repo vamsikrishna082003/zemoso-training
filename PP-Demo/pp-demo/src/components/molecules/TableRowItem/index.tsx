@@ -3,6 +3,7 @@ import {TableRow,TableCell} from "@mui/material";
 import {styled} from "@mui/material/styles";
 import theme from "../../../theme/theme";
 import { TYPO_DATA } from "../../../utils/constants";
+import Chip from "../../atoms/Chip";
 
 interface TableRowItemProps<T> {
     row:T;
@@ -16,7 +17,7 @@ const NameCellField = styled(TableCell)({
     color: theme.palette.custom.blue,
     
 });
-const StatusCellField = styled(TableCell)({
+const StatusCellField = styled(Chip)({
     backgroundColor: theme.palette.custom.statusbackgroundColor,      
     color: theme.palette.custom.blue,                
     borderRadius: "4px",           
@@ -41,7 +42,7 @@ const TableRowItem =<T extends Record<string,string>>({row}:TableRowItemProps<T>
         else if (key === TYPO_DATA.StatusMeta) {
           return (
             <StyledCellField key={id}>
-              <StatusCellField>{value}</StatusCellField>
+              <StatusCellField label={value} />
             </StyledCellField>
           );
         } 
