@@ -3,13 +3,8 @@ import React, { useState } from "react";
 import { Box, Paper, Table, TableContainer, TableBody } from "@mui/material";
 import Heading from "../../molecules/Heading";
 import Refresher from "../../molecules/Refresher";
-import {
-  myContractsTable,
-  myCashKicksTable,
-  Data,
-} from "../../../utils/constants";
+import {TABLE_DATA,MYCONTRACTS_DATA,MYCASHKICKS_DATA} from "../../../utils/constants";
 import { styled } from "@mui/material/styles";
-import theme from "../../../theme/theme";
 import ButtonTab from "../../atoms/Button";
 import TableRowItem from "../../molecules/TableRowItem";
 import TableHeaderItem from "../../molecules/TableHeader";
@@ -17,10 +12,10 @@ import TableHeaderItem from "../../molecules/TableHeader";
 const StyledtableContainer = styled("div")({
   maxWidth: "996px",
   maxHeight: "354px",
-  marginTop: "0px",
+  marginTop: 0,
 });
 
-const Headers = styled("div")({
+const Headers = styled("div")(({ theme }) =>({
   color: theme.palette.text.primary,
   display: "flex",
   flexDirection: "row",
@@ -28,33 +23,33 @@ const Headers = styled("div")({
   maxWidth: "996px",
   height: "29px",
   marginBottom: "0px",
-  paddingTop: "20px",
-});
+  paddingTop: theme.spacing(2.5),
+}));
 
-const PageContainer = styled(Box)({
-  backgroundColor: "#28272B",
-});
+const PageContainer = styled(Box)(({ theme }) => ({
+  backgroundColor: theme.palette.background.default,
+}));
 
-const StyledButtonTab = styled(ButtonTab)({
+const StyledButtonTab = styled(ButtonTab)(({ theme }) =>({
   width: "147px",
   height: "43px",
-  borderRadius: "12px",
-  gap: "8px",
-  color: "white",
-  border: "0px",
-});
+  borderRadius: theme.spacing(1.5), 
+  gap:theme.spacing(1),
+  color: theme.palette.text.primary,
+  border: 0,
+}));
 
-const ButtonGroupContainer = styled(Box)({
+const ButtonGroupContainer = styled(Box)(({ theme }) =>({
   display: "flex",
   width: "312px",
   height: "43px",
-  gap: "12px",
-  marginTop: "30px",
-  marginBottom: "0px",
-});
+  gap: theme.spacing(1.5),
+  marginTop: theme.spacing(3.75),
+  marginBottom:0,
+}));
 
 const DataTableSelection: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>(Data.contractsButton);
+  const [activeTab, setActiveTab] = useState<string>(TABLE_DATA.contractsButton);
   const [selectedIndices, setSelectedIndices] = useState<number[]>([]);
 
   const handleCheckboxToggle = (index: number) => {
@@ -69,14 +64,14 @@ const DataTableSelection: React.FC = () => {
   const isRowSelected = (index: number) => selectedIndices.includes(index);
 
   const renderTable = () => {
-    const isContractsTab = activeTab === Data.contractsButton;
+    const isContractsTab = activeTab === TABLE_DATA.contractsButton;
     const dataToRender = isContractsTab
-      ? myContractsTable
-      : selectedIndices.map((i) => myCashKicksTable[i]);
+      ? MYCONTRACTS_DATA
+      : selectedIndices.map((i) => MYCASHKICKS_DATA[i]);
 
     const headers = isContractsTab
-      ? Object.values(Data.ContractsMetaData)
-      : Object.values(Data.KicksMetaData);
+      ? Object.values(TABLE_DATA.ContractsMetaData)
+      : Object.values(TABLE_DATA.KicksMetaData);
 
     return (
       <>
@@ -107,14 +102,14 @@ const DataTableSelection: React.FC = () => {
       </Headers>
       <ButtonGroupContainer>
         <StyledButtonTab
-          variant={activeTab === Data.contractsButton ? "contained" : "outlined"}
-          label={Data.contractsButton}
-          onClick={() => setActiveTab(Data.contractsButton)}
+          variant={activeTab === TABLE_DATA.contractsButton ? "contained" : "outlined"}
+          label={TABLE_DATA.contractsButton}
+          onClick={() => setActiveTab(TABLE_DATA.contractsButton)}
         />
         <StyledButtonTab
-          variant={activeTab === Data.kicksButton ? "contained" : "outlined"}
-          label={Data.kicksButton}
-          onClick={() => setActiveTab(Data.kicksButton)}
+          variant={activeTab === TABLE_DATA.kicksButton ? "contained" : "outlined"}
+          label={TABLE_DATA.kicksButton}
+          onClick={() => setActiveTab(TABLE_DATA.kicksButton)}
         />
       </ButtonGroupContainer>
       <StyledtableContainer>

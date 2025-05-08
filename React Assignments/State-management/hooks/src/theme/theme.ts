@@ -1,9 +1,24 @@
 import {createTheme} from "@mui/material";
+
+declare module '@mui/material/styles'{
+    interface Palette{
+        custom:{
+            blue:string;
+        };
+    }
+
+    interface PaletteOptions{
+        custom?:{
+            blue?:string;
+        }
+    }
+}
+
 const theme=createTheme({
     palette:{
         mode:'dark',
         background:{
-            default:'#19181C',
+            default:'#28272B',
             paper:'#201F24',
         },
         primary:{
@@ -15,6 +30,9 @@ const theme=createTheme({
         text: {
             primary:'#E8E7F0',
             secondary:'#A5A5A6',
+        },
+        custom: {
+            blue: "#00BFFF",
         },
     },
     typography: {

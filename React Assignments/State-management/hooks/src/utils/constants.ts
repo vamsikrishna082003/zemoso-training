@@ -17,7 +17,7 @@ export interface KickData {
   totalAvailable: string;
   [key: string]: string;
 }
- export const Data = {
+ export const TABLE_DATA = {
     Heading: "Cash Acceleration",
     synctext:"Sync Now",
     contractsButton: "My Contracts",
@@ -40,7 +40,7 @@ export interface KickData {
     },
   };
   
-  export const myContractsTable :ContractData[] = [
+  export const MYCONTRACTS_DATA :ContractData[] = [
     {
       name: "Contract 1",
       status: "Available",
@@ -59,7 +59,7 @@ export interface KickData {
     },
   ]
   
-  export const myCashKicksTable :KickData[] = [
+  export const MYCASHKICKS_DATA :KickData[] = [
     {
       name: "Contract 1",
       status: "Available",

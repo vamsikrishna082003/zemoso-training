@@ -1,7 +1,7 @@
 
 import { styled } from "@mui/material/styles";
 import ImageField from '../../atoms/Image';
-import { Data } from "../../../utils/constants";
+import { TABLE_DATA } from "../../../utils/constants";
 import theme from '../../../theme/theme';
 
 const StyledImageField = styled(ImageField)({
@@ -21,7 +21,7 @@ const StyledHeadingText = styled('span')({
 const HeadingTextWithIcon = styled('div')({
   display: "flex",
   alignItems: "center",
-  gap: "8px",
+  gap: theme.spacing(1),
 });
 
 const StyledHeadContainer = styled('div')({
@@ -34,7 +34,7 @@ const Heading: React.FC = () => {
   return (
     <StyledHeadContainer>
       <HeadingTextWithIcon>
-        <StyledHeadingText>{Data.Heading}</StyledHeadingText>
+        <StyledHeadingText>{TABLE_DATA.Heading}</StyledHeadingText>
         <StyledImageField src="/info-circle.svg" alt="info-circle" />
       </HeadingTextWithIcon>
     </StyledHeadContainer>

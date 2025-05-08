@@ -10,18 +10,18 @@ interface TableRowItemProps {
   showCheckbox?: boolean;
 }
 
-const StyledCheckbox = styled(CheckBox)({
+const StyledCheckbox = styled(CheckBox)(({theme}) =>({
   color: "white",
   padding: 0,
   margin: 0,
   verticalAlign: "middle",
   "&.Mui-checked": {
-    color: "#00BFFF",
+    color: theme.palette.custom.blue,
   },
   "& .MuiSvgIcon-root": {
-    fill: "#00BFFF",
+    fill: theme.palette.custom.blue,
   },
-});
+}));
 
 const TableRowItem: React.FC<TableRowItemProps> = ({
   row,
