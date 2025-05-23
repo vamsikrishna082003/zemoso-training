@@ -1,11 +1,9 @@
-
 import React from 'react';
 import { Box, Table, TableCell, TableRow, Paper, Typography } from '@mui/material';
 import type { DATA_TYPE } from '../../../utils/constants';
 import Chip from '../../atoms/Chip';
 import ImageField from '../../atoms/Image';
 import { styled } from '@mui/material/styles';
-import theme from '../../../theme/theme';
 
 const StyledTableBox = styled('div') ({
   maxWidth: 800,
@@ -33,8 +31,12 @@ const StyledText = styled(Typography)(({ theme }) => ({
   fontWeight:600,
 }));
 
+const StyledChip = styled(Chip)(({ theme }) => ({
+  backgroundColor: theme.palette.background.default,
+  color:theme.palette.custom.chipcolor,
+}));
 
-const TableRowItem: React.FC<DATA_TYPE> = ({ date, coinname, from, statu, amount1, amount2,icon,alt }) => {
+const TableRowItem: React.FC<DATA_TYPE> = ({ date, coinName, from, status, amount1, amount2,icon,alt }) => {
   return (
     <StyledTableBox>
       <Table component={Paper}>
@@ -49,17 +51,11 @@ const TableRowItem: React.FC<DATA_TYPE> = ({ date, coinname, from, statu, amount
          
           <TableCell>
             <StyledCoinInfoBox>
-              <Typography variant="subtitle2" fontWeight={600}>{coinname}</Typography>
-
-              <StyledFromChipBox>
-                <Typography variant="body2" >From {from}</Typography>
-                <Chip label={statu} size="small"
-                  sx={{
-                    backgroundColor: theme.palette.background.default,
-                    color: '#555',                   
-                  }}
-                />
-              </StyledFromChipBox>
+              <Typography variant="subtitle2" fontWeight={600}>{coinName}</Typography>
+                <StyledFromChipBox>
+                 <Typography variant="body2" >From {from}</Typography>
+                  <StyledChip label={status} size="small" />
+                </StyledFromChipBox>             
             </StyledCoinInfoBox>           
           </TableCell>
           </Box>

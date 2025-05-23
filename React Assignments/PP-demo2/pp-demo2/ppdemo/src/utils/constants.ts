@@ -3,9 +3,9 @@ export const TYPO_DATA ={
 }
 export interface DATA_TYPE {
     date:string;
-    coinname:string;
+    coinName:string;
     from:string;
-    statu:string;
+    status:string;
     amount1:string;
     amount2:string;
     icon: string;
@@ -15,9 +15,9 @@ export interface DATA_TYPE {
  export const TABLE_DATA:DATA_TYPE[] = [
     {
     date:"Feb28",
-    coinname:"Bitcoin",
+    coinName:"Bitcoin",
     from:"Badgly",
-    statu:"Purchased",
+    status:"Purchased",
     amount1:"+0.00010 BTC",
     amount2:"+$900",
     icon: "/Icon1.svg",
@@ -25,9 +25,9 @@ export interface DATA_TYPE {
     },
     {
     date:"Feb25",
-    coinname:"Etherium",
+    coinName:"Etherium",
     from:"Jane Cooper",
-    statu:"Purchased",
+    status:"Purchased",
     amount1:"+0.0230 BTC",
     amount2:"+$1,800",
     icon: "/Icon2.svg",
@@ -35,9 +35,9 @@ export interface DATA_TYPE {
     },
     {
     date:"Feb20",
-    coinname:"Cardano",
+    coinName:"Cardano",
     from:"Leslie Alexander",
-    statu:"Purchased",
+    status:"Purchased",
     amount1:"+0.0030 BTC",
     amount2:"+$1,200",
     icon: "/Icon3.svg",

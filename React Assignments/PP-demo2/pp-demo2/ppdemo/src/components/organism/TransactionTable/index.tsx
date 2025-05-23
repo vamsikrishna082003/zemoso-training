@@ -6,7 +6,7 @@ import { Table, TableBody, TextField } from '@mui/material'
 const TransactionTable:React.FC= () => {
     const[search,setSearch]=useState<string>("");
 
- const filtered= TABLE_DATA.filter(item=> item.coinname.toLowerCase().includes(search.toLowerCase()) || item.from.toLowerCase().includes(search.toLowerCase())) 
+ const filtered= TABLE_DATA.filter(item=> item.coinName.toLowerCase().includes(search.toLowerCase()) || item.from.toLowerCase().includes(search.toLowerCase())) 
 
   return (
     <>

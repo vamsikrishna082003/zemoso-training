@@ -1,10 +1,21 @@
 import {createTheme} from "@mui/material"
 
+declare module '@mui/material/styles'{
+  interface Palette{
+    custom:{
+      chipcolor:string;
+    };
+  }
+  interface PaletteOptions{
+    custom?:{
+      chipcolor?:string;
+    };
+  }
+}
 const theme=createTheme ({
     palette:{
     background:{
        default:"#F3F3F7",
-       paper:"",
     },
     primary:{
        main:"#FAFCFF",
@@ -15,6 +26,9 @@ const theme=createTheme ({
     text:{
         primary:"#343446",
         secondary:"#000000",
+    },
+    custom:{
+       chipcolor:"'#555'",
     },
   },
   typography:{
