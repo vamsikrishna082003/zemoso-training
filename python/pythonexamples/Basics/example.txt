@@ -1,0 +1,2 @@
+Hello, this is my first file in Python!
+Python will create the file automatically if it doesn't exist.
