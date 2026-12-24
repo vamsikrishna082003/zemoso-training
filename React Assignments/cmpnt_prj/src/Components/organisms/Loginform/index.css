@@ -1,0 +1,23 @@
+.login-form {
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+    padding: 40px;
+    background-color: #0F0F10;
+    border-radius: 12px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .forgot-password {
+    text-align: right;
+    font-size: 14px;
+    color: #A991FF;
+    text-decoration: none;
+  }
+  
+  .forgot-password:hover {
+    text-decoration: underline;
+  }

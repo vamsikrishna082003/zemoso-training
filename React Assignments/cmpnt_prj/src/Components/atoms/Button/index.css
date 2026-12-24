@@ -1,0 +1,16 @@
+.button {
+    width: 100%;
+    padding: 12px;
+    background-color: #6B4EFF;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    opacity: 0.7;
+    cursor: pointer;
+    transition: opacity 0.3s;
+  }
+  
+  .button:hover {
+    opacity: 1;
+  }
