@@ -1,0 +1,36 @@
+HELP.md
+
+.mvn/wrapper/maven-wrapper.jar
+
+# Ignore all target folder content but include jar
+!target/
+target/**
+!target/employeecrud-0.0.1-SNAPSHOT.jar
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
