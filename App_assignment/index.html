@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zemoso Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+    <h1> Welcome to Hyderabadi Restaurant</h1>
+</header>
+<div class="container">
+  <div class="tables-section">
+    <h2>Tables</h2>
+    <div class="search-wrapper">
+      <input type="text" placeholder="search for table" class="search-input table-search">
+      <span class="clear-table-search">&times;</span> 
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <h2 id="menu-header">Menu</h2>
+    <div class="search-wrapper">
+      <input type="text" placeholder="search for menu.. by course or by food" class="search-input menu-search">
+      <span class="clear-menu-search">&times;</span>
+    </div>
+  </div>
+</div>
+
+<div id="order-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h3 id="modal-title">Order Details</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price (Rs)</th>
+          <th>Quantity</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody id="order-items-body"></tbody>
+    </table>
+    <p id="total-price">Total: Rs.0</p>
+    <button id="generate-bill">Generate Bill</button>
+  </div>
+</div>
+
+<footer class="app-footer">
+  <p> Thank you for visiting! Come again! </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
